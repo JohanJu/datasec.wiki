@@ -1,11 +1,11 @@
-# Ottos work (windows machine)
+# Ottos work (linux)
 
 ## 2.1 - Certificates, keystores and truststores
-Creating private key:  
+Create a private key:  
 `openssl genrsa -out ca.key 1024`  
 Saved as: _ca.key_
 
-Creating certificate:  
+2.1.1 - Create a CA certificate:  
 `openssl req -new -x509 -key ca.key -out ca.crt -subj “/C=SE/L=Lund/O=LTH/CN=CA”`  
 Saved as: _ca.crt_
 
@@ -14,5 +14,41 @@ Saved as: _ca.crt_
 The next time the CA is used to sign a certificate “-CAserial” is used instead to add information to the serial number file.
 
 
-Creating a truststore using keytool:  
-`keytool -import -file ca.crt -keystore clienttruststore -storepass password`
+2.1.2 - Create a client-side truststore containing the CA certificate:  
+`keytool -import -file ca.crt -keystore clienttruststore -storepass password -noprompt`
+> Okay to use a keystore as a truststore? See Hint 3..
+
+2.1.3 - Create an end-user key pair and a client-side keystore to store them in:   
+`keytool -genkeypair -dname "CN=stil_1/stil_2/stil_3/stil_4" -keypass password -keystore clientkeystore -storepass password`
+> Change to our Stil-IDs
+
+2.1.4 - Create a Certificate Signing Request (CSR) for the key pair:  
+`keytool -certreq -file lth.csr -keystore clientkeystore -storepass password`
+
+2.1.5 - Sign the CSR with the CA certificate:  
+`code`
+
+2.1.6 - Import the certificate chain into the keystore:  
+`code`
+
+2.1.7 - Verify that a certificate chain has been established:  
+`code`
+
+2.1.8 - :  
+**Answer to Question B**  
+
+**Answer to Question C**  
+
+2.1.9 - Create server-side keystore:  
+`code`
+
+2.1.10 - Create a server-side truststore:  
+`code`
+**Answer to Question D**  
+
+2.1.11 - :  
+**Answer to Question E**  
+
+## 2.2 - TLS connection
+
+2.2.1 - :  
