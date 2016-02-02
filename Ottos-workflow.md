@@ -1,4 +1,4 @@
-# Ottos work (linux)
+# Linux machine
 
 ## 2.1 - Certificates, keystores and truststores
 Create a private key:  
