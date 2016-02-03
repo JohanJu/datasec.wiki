@@ -1,4 +1,4 @@
-# Linux machine
+# Commands and comments Project 1 (linux machine)
 
 ## 2.1 - Certificates, keystores and truststores
 Create a private key:  
