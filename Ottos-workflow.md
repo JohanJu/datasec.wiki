@@ -78,7 +78,8 @@ The keystore passwords protect the key pairs.
 javac server.java client.java
 
 **2.2.2** - Starting the server and client:  
-
+java server 9876
+java client localhost 9876
 
 **2.2.3** - :  
 **Answer to Question F**  
@@ -89,9 +90,14 @@ Adding two new lines to client.java and server.java
 `String issuer = cert.getIssuerDN().getName();`  
 `System.out.println("issuer:\n" + issuer+ "\n");`  
 
-**2.2.5** - :  
+**2.2.5** - Adding serial number line:  
+Added three new lines to client.java and server.java  
+`import java.math.*;`  
+`BigInteger bsn = cert.getSerialNumber();`  
+`System.out.println("serial number: " + bsn);`  
 
-**2.2.6** - :  
+**2.2.6** - Setting up a TLS connection using own certificates:  
+Copying the java files to directory for own certificates and running the code from 2.2.1 and 2.2.2.
 
 **2.2.7** - :  
 
