@@ -15,21 +15,26 @@ The next time the CA is used to sign a certificate “-CAserial” is used inste
 
 
 2.1.2 - Create a client-side truststore containing the CA certificate:  
-`keytool -import -file ca.crt -keystore clienttruststore -storepass password -noprompt`
-> Okay to use a keystore as a truststore? See Hint 3..
+`keytool -import -file ca.crt -keystore clienttruststore -storepass password -noprompt`  
+> Ok to use a keystore as a truststore? See Hint 3..  
+Saved as: _clienttruststore_
 
 2.1.3 - Create an end-user key pair and a client-side keystore to store them in:   
-`keytool -genkeypair -dname "CN=stil_1/stil_2/stil_3/stil_4" -keypass password -keystore clientkeystore -storepass password`
-> Change to our Stil-IDs
+`keytool -genkeypair -dname "CN=stil_1/stil_2/stil_3/stil_4" -alias studentkey -keypass password -keystore clientkeystore -storepass password`  
+> Change to our Stil-IDs  
+Saved as: _clientkeystore_
 
 2.1.4 - Create a Certificate Signing Request (CSR) for the key pair:  
-`keytool -certreq -file lth.csr -keystore clientkeystore -storepass password`
+`keytool -certreq -file lth.csr -alias studentkey -keystore clientkeystore -storepass password`  
+Saved as: _lth.csr_
 
 2.1.5 - Sign the CSR with the CA certificate:  
-`openssl x509 -req -in lth.csr -CAcreateserial -CA ca.crt -CAkey ca.key`
+`openssl x509 -req -in lth.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out lth.crt`  
+Created a serial number file: _ca.srl_
 
 2.1.6 - Import the certificate chain into the keystore:  
-`code`
+`keytool -importcert -alias cakey -file ca.crt -keystore clientkeystore -storepass password -noprompt`  
+`keytool -importcert -trustcacerts -file lth.crt -keystore clientkeystore -storepass password -noprompt`
 
 2.1.7 - Verify that a certificate chain has been established:  
 `code`
