@@ -78,7 +78,7 @@ The keystore passwords protect the key pairs.
 javac server.java client.java
 
 **2.2.2** - Starting the server and client:  
-java server 9876
+java server 9876  
 java client localhost 9876
 
 **2.2.3** - :  
