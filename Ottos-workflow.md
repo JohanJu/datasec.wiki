@@ -5,7 +5,7 @@ Create a private key:
 `openssl genrsa -out ca.key 1024`  
 Saved as: _ca.key_
 
-2.1.1 - Create a CA certificate:  
+**2.1.1** - Create a CA certificate:  
 `openssl req -new -x509 -key ca.key -out ca.crt -subj “/C=SE/L=Lund/O=LTH/CN=CA”`  
 Saved as: _ca.crt_
 
@@ -14,53 +14,54 @@ Saved as: _ca.crt_
 The next time the CA is used to sign a certificate “-CAserial” is used instead to add information to the serial number file.
 
 
-2.1.2 - Create a client-side truststore containing the CA certificate:  
+**2.1.2** - Create a client-side truststore containing the CA certificate:  
 `keytool -import -file ca.crt -keystore clienttruststore -storepass password -noprompt`  
 > Ok to use a keystore as a truststore? See Hint 3..  
 Saved as: _clienttruststore_
 
-2.1.3 - Create an end-user key pair and a client-side keystore to store them in:   
+**2.1.3** - Create an end-user key pair and a client-side keystore to store them in:   
 `keytool -genkeypair -dname "CN=stil_1/stil_2/stil_3/stil_4" -alias studentkey -keypass password -keystore clientkeystore -storepass password`  
 > Change to our Stil-IDs  
 Saved as: _clientkeystore_
 
-2.1.4 - Create a Certificate Signing Request (CSR) for the key pair:  
+**2.1.4** - Create a Certificate Signing Request (CSR) for the key pair:  
 `keytool -certreq -file lth.csr -alias studentkey -keystore clientkeystore -storepass password`  
 Saved as: _lth.csr_
 
-2.1.5 - Sign the CSR with the CA certificate:  
+**2.1.5** - Sign the CSR with the CA certificate:  
 `openssl x509 -req -in lth.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out lth.crt`  
 Saved as: _lth.crt_  
 Created a serial number file: _ca.srl_
 
-2.1.6 - Import the certificate chain into the keystore:  
+**2.1.6** - Import the certificate chain into the keystore:  
 `keytool -importcert -alias cakey -file ca.crt -keystore clientkeystore -storepass password -noprompt`  
 `keytool -importcert -alias studentkey -trustcacerts -file lth.crt -keystore clientkeystore -storepass password -noprompt`
 
-2.1.7 - Verify that a certificate chain has been established:  
+**2.1.7** - Verify that a certificate chain has been established:  
 `keytool -list -v -keystore clientkeystore -storepass password`
 
-2.1.8 - :  
+**2.1.8** - :  
 **Answer to Question B** 
 Extenstions is what distinguish version 3 from version 2 and 1. 
 By marking extensions as "critical" with keytool, version 3 certificates can be enforced.
 OpenSSL can add extensions that require version 3 to be used.
-> Rätt svar?
+> Right answer?
 
 **Answer to Question C**  
 Extensions are extra options to a certificate that can be used to restrict usage, specify alternative names etc.
-> Rätt svar?
+> Right answer?
 
-2.1.9 - Create server-side keystore:  
+**2.1.9** - Create server-side keystore:  
 `code`
+> Use same alias as for client-side?
 
-2.1.10 - Create a server-side truststore:  
+**2.1.10** - Create a server-side truststore:  
 `code`
 **Answer to Question D**  
 
-2.1.11 - :  
+**2.1.11** - :  
 **Answer to Question E**  
 
 ## 2.2 - TLS connection
 
-2.2.1 - :  
+**2.2.1** - :  
