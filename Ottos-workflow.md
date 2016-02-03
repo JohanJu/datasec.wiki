@@ -26,7 +26,7 @@ The next time the CA is used to sign a certificate “-CAserial” is used inste
 `keytool -certreq -file lth.csr -keystore clientkeystore -storepass password`
 
 2.1.5 - Sign the CSR with the CA certificate:  
-`code`
+`openssl x509 -req -in lth.csr -CAcreateserial -CA ca.crt -CAkey ca.key`
 
 2.1.6 - Import the certificate chain into the keystore:  
 `code`
