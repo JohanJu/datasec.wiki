@@ -60,8 +60,7 @@ Extensions are extra options to a certificate that can be used to restrict usage
 > Better aliases?
 
 **2.1.10** - Create a server-side truststore:  
-`keytool -import -file ca.crt -keystore servertruststore -storepass password -noprompt`  
-> Same question as in 2.1.2, using a keystore as a truststore.
+`keytool -importkeystore -srckeystore clienttruststore -destkeystore servertruststore -srcstorepass password -deststorepass password`  
 
 **Answer to Question D**  
 Yes, since they both need to contain the same CA certificate.
