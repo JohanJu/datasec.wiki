@@ -1,4 +1,5 @@
 **create self-signed certificate (can be used to sign other certificates)**
+
 openssl req -x509 -new -out MYCERT.crt -keyout MYKEY.key -days 365
 
 **Truststore:**
