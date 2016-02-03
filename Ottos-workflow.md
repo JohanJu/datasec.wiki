@@ -85,9 +85,9 @@ javac server.java client.java
 The server replies with the sent text backwards.
 
 **2.2.4** - Adding issuer line:  
-Adding two new lines to client.java and server.java
+Adding two new lines to client.java and server.java  
 `String issuer = cert.getIssuerDN().getName();`  
-`System.out.println("certificate issuer on certificate received from server:\n" + issuer+ "\n");`  
+`System.out.println("issuer:\n" + issuer+ "\n");`  
 
 **2.2.5** - :  
 
