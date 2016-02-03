@@ -69,7 +69,7 @@ Yes, since they both need to contain the same CA certificate.
 **2.1.11** - :  
 **Answer to Question E**  
 The truststore passwords protect the trusted certificates from being manipulated and prevents new ones to be added.  
-The keystore passwords protect all the key pairs and the key passwords protect the individual keys.
+The keystore passwords protect all the keys and the key password protect the single private key.
 
 ## 2.2 - TLS connection
 
