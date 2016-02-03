@@ -1,24 +1,27 @@
-create self-signed certificate (can be used to sign other certificates)
+**create self-signed certificate (can be used to sign other certificates)**
 openssl req -x509 -new -out MYCERT.crt -keyout MYKEY.key -days 365
-Truststore:
+
+**Truststore:**
+
 keytool -import -file C:\cascerts\firstCA.cert -alias firstCA -keystore myTrustStore
 
-Keystore:
+**Keystore:**
+
 keytool -keystore clientkeystore -genkey -alias client
 
 Enter keystore password: javacaps
 What is your first and last name?
 [Unknown]: Hanna Lindblad (elt13hli)/ Johan Ju (elt12jju)/ Otto Nilsson (ael09oni9)/ Dwight Lidman dat13 dli
 What is the name of your organizational unit?
-[Unknown]: Development
+[Unknown]: 
 what is the name of your organization?
-[Unknown]: Sun
+[Unknown]:
 What is the name of your City or Locality?
-[Unknown]: Monrovia
+[Unknown]: 
 What is the name of your State or Province?
-[Unknown]: California
+[Unknown]: 
 What is the two-letter country code for this unit?
-[Unknown]: US
+[Unknown]: 
 Is<CN=development.sun.com, OU=Development, O=Sun, L=Monrovia, ST=California, 
 C=US> correct?
 [no]: yes
