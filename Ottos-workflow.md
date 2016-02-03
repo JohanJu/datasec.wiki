@@ -101,7 +101,7 @@ Copying the java files to directory for own certificates and running the code fr
 
 **2.2.7** - :  
 **Answer to Question G**  
-setNeedClientAuth(true) tell the server to require client authentication.
+setNeedClientAuth(true) makes the server require client authentication.
 
 **2.2.8** - Printouts:  
 **Answer to Question H**  
