@@ -45,11 +45,9 @@ Created a serial number file: _ca.srl_
 Extenstions is what distinguish version 3 from version 2 and 1. 
 By marking extensions as "critical" with keytool, version 3 certificates can be enforced.
 OpenSSL can add extensions that require version 3 to be used.
-> Right answer?
 
 **Answer to Question C**  
 Extensions are extra options to a certificate that can be used to restrict usage, specify alternative names etc.
-> Right answer?
 
 **2.1.9** - Create server-side keystore:  
 `keytool -genkeypair -dname "CN=MyServer" -alias studentkey2 -keypass password -keystore serverkeystore -storepass password`  
@@ -64,7 +62,6 @@ Extensions are extra options to a certificate that can be used to restrict usage
 
 **Answer to Question D**  
 Yes, since they both need to contain the same CA certificate.
-> Right answer?
 
 **2.1.11** - :  
 **Answer to Question E**  
