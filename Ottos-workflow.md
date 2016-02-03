@@ -52,12 +52,20 @@ Extensions are extra options to a certificate that can be used to restrict usage
 > Right answer?
 
 **2.1.9** - Create server-side keystore:  
-`code`
-> Use same alias as for client-side?
+`keytool -genkeypair -dname "CN=MyServer" -alias studentkey2 -keypass password -keystore serverkeystore -storepass password`  
+`keytool -certreq -file lth.csr -alias studentkey2 -keystore serverkeystore -storepass password`  
+`openssl x509 -req -in lth.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out lth.crt`  
+`keytool -importcert -alias cakey2 -file ca.crt -keystore serverkeystore -storepass password -noprompt`  
+`keytool -importcert -alias studentkey2 -trustcacerts -file lth.crt -keystore serverkeystore -storepass password -noprompt`
+> Better aliases?
 
 **2.1.10** - Create a server-side truststore:  
-`code`
+`keytool -import -file ca.crt -keystore servertruststore -storepass password -noprompt`  
+> Same question as in 2.1.2, using a keystore as a truststore.
+
 **Answer to Question D**  
+Yes, since they both need to contain the same CA certificate.
+> Right answer?
 
 **2.1.11** - :  
 **Answer to Question E**  
