@@ -30,19 +30,26 @@ Saved as: _lth.csr_
 
 2.1.5 - Sign the CSR with the CA certificate:  
 `openssl x509 -req -in lth.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out lth.crt`  
+Saved as: _lth.crt_  
 Created a serial number file: _ca.srl_
 
 2.1.6 - Import the certificate chain into the keystore:  
 `keytool -importcert -alias cakey -file ca.crt -keystore clientkeystore -storepass password -noprompt`  
-`keytool -importcert -trustcacerts -file lth.crt -keystore clientkeystore -storepass password -noprompt`
+`keytool -importcert -alias studentkey -trustcacerts -file lth.crt -keystore clientkeystore -storepass password -noprompt`
 
 2.1.7 - Verify that a certificate chain has been established:  
-`code`
+`keytool -list -v -keystore clientkeystore -storepass password`
 
 2.1.8 - :  
-**Answer to Question B**  
+**Answer to Question B** 
+Extenstions is what distinguish version 3 from version 2 and 1. 
+By marking extensions as "critical" with keytool, version 3 certificates can be enforced.
+OpenSSL can add extensions that require version 3 to be used.
+> Rätt svar?
 
 **Answer to Question C**  
+Extensions are extra options to a certificate that can be used to restrict usage, specify alternative names etc.
+> Rätt svar?
 
 2.1.9 - Create server-side keystore:  
 `code`
