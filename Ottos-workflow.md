@@ -100,5 +100,8 @@ Added three new lines to client.java and server.java
 Copying the java files to directory for own certificates and running the code from 2.2.1 and 2.2.2.
 
 **2.2.7** - :  
+**Answer to Question G**  
+setNeedClientAuth(true) tell the server to require client authentication.
 
-**2.2.8** - :  
+**2.2.8** - Printouts:  
+**Answer to Question H**  
