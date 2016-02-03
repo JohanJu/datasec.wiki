@@ -74,4 +74,25 @@ The keystore passwords protect the key pairs.
 
 ## 2.2 - TLS connection
 
-**2.2.1** - :  
+**2.2.1** - Compiling the source code:  
+javac server.java client.java
+
+**2.2.2** - Starting the server and client:  
+
+
+**2.2.3** - :  
+**Answer to Question F**  
+The server replies with the sent text backwards.
+
+**2.2.4** - Adding issuer line:  
+Adding a new line  
+``  
+in client.java and server.java
+
+**2.2.5** - :  
+
+**2.2.6** - :  
+
+**2.2.7** - :  
+
+**2.2.8** - :  
